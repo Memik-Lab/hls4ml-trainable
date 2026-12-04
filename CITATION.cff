@@ -1,57 +1,144 @@
-cff-version: 1.3.0
-message: "Please cite the following works when using this software."
+cff-version: 1.2.0
+message: "If you use this software, please cite the article under preferred-citation; the software itself can be cited from this file."
 type: software
+title: "hls4ml-trainable"
+abstract: >-
+  hls4ml-trainable is a plugin for hls4ml that generates on-chip training hardware from Keras models: from the same
+  model and configuration it also writes the backward pass, the loss gradient and the optimizer update as high-level-synthesis
+  C++, so that the generated design trains in the fixed-point arithmetic of the hardware.
 authors:
-- given-names: "FastML Team"
-title: "hls4ml"
-version: "v1.3.0"
-date-released: "2026-03-20"
-doi: 10.5281/zenodo.19134628
-repository-code: "https://github.com/fastmachinelearning/hls4ml"
-url: "https://fastmachinelearning.org/hls4ml"
+  - family-names: "Blanco Valentin"
+    given-names: "Manuel"
+    affiliation: "Northwestern University"
+  - family-names: "Forelli"
+    given-names: "Ryan"
+    affiliation: "Northwestern University"
+  - family-names: "Guo"
+    given-names: "Houxuan"
+    affiliation: "Northwestern University"
+  - family-names: "Gindlesperger"
+    given-names: "Ethan"
+    affiliation: "Northwestern University"
+  - family-names: "Ogrenci"
+    given-names: "Seda"
+    affiliation: "Northwestern University"
+repository-code: "https://github.com/Memik-Lab/hls4ml-trainable"
+license: Apache-2.0
 keywords:
-  - python
-  - machine-learning
   - FPGA
-  - physics
-  - tensorflow
-  - pytorch
-  - onnx
-  - qonnx
-license: "Apache-2.0"
-abstract: |
-  hls4ml is an open-source software-hardware codesign workflow
-  to interpret and translate machine learning algorithms for
-  implementations in hardware, including FPGAs and ASICs.
-references:
-  - type: article
-    title: "Fast inference of deep neural networks on FPGAs with hls4ml"
-    authors:
-    - family-names: "Duarte"
-      given-names: "Javier"
-    - family-names: "Han"
-      given-names: "Song"
-    - family-names: "Harris"
-      given-names: "Philip"
-    - family-names: "Jindariani"
-      given-names: "Sergo"
-    - family-names: "Kreinar"
-      given-names: "Edward"
-    - family-names: "Kreis"
-      given-names: "Benjamin"
-    - family-names: "Ngadiuba"
-      given-names: "Jennifer"
-    - family-names: "Pierini"
-      given-names: "Maurizio"
-    - family-names: "Rivera"
+  - on-device training
+  - high-level synthesis
+  - fixed-point arithmetic
+  - hls4ml
+  - Keras
+preferred-citation:
+  type: article
+  title: "hls4ml-trainable: generating on-chip training hardware from Keras models with hls4ml"
+  authors:
+    - family-names: "Blanco Valentin"
+      given-names: "Manuel"
+    - family-names: "Forelli"
       given-names: "Ryan"
-    - family-names: "Tran"
-      given-names: "Nhan"
-    - family-names: "Wu"
-      given-names: "Zhenbin"
+    - family-names: "Guo"
+      given-names: "Houxuan"
+    - family-names: "Gindlesperger"
+      given-names: "Ethan"
+    - family-names: "Ogrenci"
+      given-names: "Seda"
+  year: 2026
+  # TODO: add the arXiv id when it is assigned, as
+  #   journal: "arXiv"
+  #   identifiers:
+  #     - type: other
+  #       value: "arXiv:XXXX.XXXXX"
+references:
+  - type: software
+    title: "hls4ml"
+    authors:
+      - name: "FastML Team"
+    doi: "10.5281/zenodo.19134628"
+    repository-code: "https://github.com/fastmachinelearning/hls4ml"
+    url: "https://fastmachinelearning.org/hls4ml"
+    license: Apache-2.0
+  - type: article
+    title: "Fast inference of deep neural networks in FPGAs for particle physics"
+    authors:
+      - family-names: "Duarte"
+        given-names: "Javier"
+      - family-names: "Han"
+        given-names: "Song"
+      - family-names: "Harris"
+        given-names: "Philip"
+      - family-names: "Jindariani"
+        given-names: "Sergo"
+      - family-names: "Kreinar"
+        given-names: "Edward"
+      - family-names: "Kreis"
+        given-names: "Benjamin"
+      - family-names: "Ngadiuba"
+        given-names: "Jennifer"
+      - family-names: "Pierini"
+        given-names: "Maurizio"
+      - family-names: "Rivera"
+        given-names: "Ryan"
+      - family-names: "Tran"
+        given-names: "Nhan"
+      - family-names: "Wu"
+        given-names: "Zhenbin"
     journal: "JINST"
     volume: "13"
-    start: "P07027"
-    doi: "10.1088/1748-0221/13/07/P07027"
-    year: "2018"
     number: "07"
+    start: "P07027"
+    year: 2018
+    doi: "10.1088/1748-0221/13/07/P07027"
+    identifiers:
+      - type: other
+        value: "arXiv:1804.06913"
+  - type: article
+    title: "hls4ml: An open-source codesign workflow to empower scientific low-power machine learning devices"
+    # author list shortened; the full list is on arXiv
+    authors:
+      - family-names: "Fahim"
+        given-names: "Farah"
+      - family-names: "Hawks"
+        given-names: "Benjamin"
+      - family-names: "Herwig"
+        given-names: "Christian"
+      - family-names: "Hirschauer"
+        given-names: "James"
+      - family-names: "Jindariani"
+        given-names: "Sergo"
+      - family-names: "Tran"
+        given-names: "Nhan"
+      - name: "et al."
+    year: 2021
+    journal: "arXiv"
+    identifiers:
+      - type: other
+        value: "arXiv:2103.05579"
+  - type: article
+    title: "hls4ml: A Flexible, Open-Source Platform for Deep Learning Acceleration on Reconfigurable Hardware"
+    # author list shortened; the full list is on arXiv
+    authors:
+      - family-names: "Schulte"
+        given-names: "Jan-Frederik"
+      - family-names: "Ramhorst"
+        given-names: "Benjamin"
+      - family-names: "Sun"
+        given-names: "Chang"
+      - family-names: "Mitrevski"
+        given-names: "Jovan"
+      - family-names: "Ghielmetti"
+        given-names: "Nicolò"
+      - family-names: "Lupi"
+        given-names: "Enrico"
+      - family-names: "Danopoulos"
+        given-names: "Dimitrios"
+      - family-names: "Loncar"
+        given-names: "Vladimir"
+      - name: "et al."
+    year: 2025
+    journal: "arXiv"
+    identifiers:
+      - type: other
+        value: "arXiv:2512.01463"
