@@ -90,6 +90,7 @@ optional-dependencies.testing-qkeras-v3 = [
 optional-dependencies.xls = [ "xls-python>=0.1.9875" ]
 urls.Homepage = "https://fastmachinelearning.org/hls4ml"
 scripts.hls4ml = "hls4ml.cli:main"
+entry-points."hls4ml.backends".trainable = "hls4ml.trainable:register"
 entry-points."pytest_randomly.random_seeder".hls4ml = "hls4ml:reseed"
 
 [tool.setuptools]
