@@ -87,7 +87,67 @@ synthesized again from this tree; the records are in brackets.
 | grid CNN | Latency | 59,134 (59,196) | 43,801 (43,809) | 306 (306) | 10 (10) | 6,824 (6,830) |
 | grid CNN | Resource | 84,008 (86,735) | 49,696 (52,535) | 293 (297) | 10 (10) | 5,566 (5,607) |
 
-The 8-bit rows, MNIST and the xcvu9p were not run again.
+Not run again: the 8-bit rows of the jets MLP and the grid CNN, and the Latency rows on the xcvu9p. The next section has the
+other rows that the text of the note cites.
+
+## The other rows the text cites, on the kernels of this repository
+
+Measured on the released kernels (a snapshot of this tree, Vitis HLS 2024.1, 5 ns target, the fitting configuration of this
+folder's README, 16 bits unless 8-bit is named, one run per cell). Percentages are of the part: xczu7ev 230,400 LUT, 624 BRAM18,
+1,728 DSP; xcvu9p 1,182,240 LUT, 4,320 BRAM18. The top is `train_step_top` with `train` and `apply_update` fixed to true
+(`--variant update`) unless a heading says otherwise. The records above come from the development version of the kernels.
+
+**Resource strategy: the MNIST MLP on the xczu7ev, and both MLPs on the xcvu9p**
+
+| part | design | weights | LUT | FF | DSP | BRAM18 | clock ns | cycles |
+|---|---|---|---|---|---|---|---|---|
+| xczu7ev | MNIST | 16-bit | 58,766 (25.5 %) | 55,618 | 855 | 596 (95.5 %) | 3.630 | 306,898 |
+| xczu7ev | MNIST | 8-bit | 57,850 (25.1 %) | 46,884 | 855 | 411 (65.9 %) | 3.630 | 306,898 |
+| xcvu9p | jets | 16-bit | 118,490 (10.0 %) | 63,206 | 936 | 348 (8.1 %) | 3.516 | 15,523 |
+| xcvu9p | jets | 8-bit | 111,681 (9.4 %) | 51,866 | 936 | 188 (4.4 %) | 3.516 | 15,523 |
+| xcvu9p | MNIST | 16-bit | 58,585 (5.0 %) | 60,611 | 855 | 578 (13.4 %) | 3.565 | 306,896 |
+| xcvu9p | MNIST | 8-bit | 57,669 (4.9 %) | 49,317 | 855 | 400 (9.3 %) | 3.565 | 306,896 |
+
+**MNIST MLP, Latency strategy (xczu7ev, 16-bit)**
+
+Not finished: the synthesis of the training top (`--variant update`, 16-bit, reuse factor 1, Latency strategy) was stopped at the
+90-minute limit (5,403 s) and wrote no report, as in the records above. The server was busy during the run (load average 74 to 86
+on 80 cores), so the limit is a time on a shared machine and not a count of operations. One run.
+
+**Plugin defaults (reuse factor 1, Latency strategy; the top `train_step_top` with `train` and `apply_update` as arguments)**
+
+| design | LUT | FF | DSP | BRAM18 | clock ns | cycles |
+|---|---|---|---|---|---|---|
+| jets | 188,608 (81.9 %) | 122,365 | 4,410 (255 %) | 39 | 3.630 | 12,083 |
+| grid CNN | 59,136 (25.7 %) | 43,801 | 306 (17.7 %) | 10 | 3.630 | 6,824 |
+
+**Without the weight update (`--variant noupdate`, fitting configuration, Latency strategy)**
+
+| design | LUT | FF | DSP | BRAM18 | clock ns | cycles | cycles with the update | the update adds |
+|---|---|---|---|---|---|---|---|---|
+| jets | 154,143 | 66,027 | 926 | 33 | 3.630 | 3,703 | 12,087 | 8,384 |
+| grid CNN | 47,209 | 32,536 | 258 | 9 | 3.630 | 4,194 | 6,824 | 2,630 |
+
+**The forward style: `chained` (the code before the default changed) against `registered` (the default); update tops, fitting configuration, Latency strategy**
+
+| design | style | LUT | FF | DSP | BRAM18 | clock ns | cycles |
+|---|---|---|---|---|---|---|---|
+| jets | chained | 177,134 | 59,236 | 954 | 37 | 7.816 | 12,087 |
+| jets | registered | 178,394 | 61,827 | 954 | 39 | 3.630 | 12,087 |
+| grid CNN | chained | 57,086 | 39,431 | 306 | 9 | 5.920 | 6,821 |
+| grid CNN | registered | 59,134 | 43,801 | 306 | 10 | 3.630 | 6,824 |
+
+Registered takes 0.7 % more LUTs (jets) and 3.6 % more (CNN), one or two more BRAM18, the same DSPs, and the same cycles within
+three.
+
+**The inference-only projects (stock hls4ml code, fitting configuration)**
+
+| design | LUT | FF | DSP | BRAM18 | clock ns |
+|---|---|---|---|---|---|
+| jets | 142,958 | 52,586 | 785 | 4 | 3.621 |
+| grid CNN | 50,514 | 47,569 | 171 | 3 | 3.583 |
+
+They are the records of `synthesis-baseline.md` to the unit.
 
 ## Not covered
 

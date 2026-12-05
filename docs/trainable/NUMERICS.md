@@ -190,7 +190,9 @@ projects. `ForwardStyle` says how the forward chain is written. No style changes
 | `chained` | the calls one after the other, as before | the clocks above |
 
 Limit of `registered`: a Dense layer followed directly by a Dense layer is still chained. On the kernels of this repository the
-four 16-bit designs of [synthesis/resource-training.md](synthesis/resource-training.md) have an estimated clock of 3.630 ns. The
+four 16-bit designs of [synthesis/resource-training.md](synthesis/resource-training.md) have an estimated clock of 3.630 ns, and
+the styles `chained` and `registered` measured again on them (jets 7.816 to 3.630 ns and 0.7 % more LUTs, CNN 5.920 to 3.630 ns
+and 3.6 % more) are in the same file. The
 default rows of [synthesis/synthesis-baseline.md](synthesis/synthesis-baseline.md) were made before this default existed and show
 the clocks of `chained`.
 
