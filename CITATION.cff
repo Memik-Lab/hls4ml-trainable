@@ -22,6 +22,7 @@ authors:
   - family-names: "Ogrenci"
     given-names: "Seda"
     affiliation: "Northwestern University"
+doi: "10.5281/zenodo.24985932"
 repository-code: "https://github.com/Memik-Lab/hls4ml-trainable"
 license: Apache-2.0
 keywords:

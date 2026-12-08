@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.08425"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2612.08425-b31b1b.svg"></a>
+  <a href="https://doi.org/10.5281/zenodo.24985932"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.24985932.svg"></a>
   <a href="https://opensource.org/licenses/Apache-2.0"><img alt="License" src="https://img.shields.io/badge/License-Apache_2.0-red.svg"></a>
   <a href="https://github.com/fastmachinelearning/hls4ml"><img alt="built on hls4ml" src="https://img.shields.io/badge/built%20on-hls4ml-blue.svg"></a>
 </p>
@@ -81,7 +82,8 @@ history are kept here under its license; questions about hls4ml itself belong up
 
 ## Citation
 
-If you use hls4ml-trainable, please cite the paper (also in [CITATION.cff](CITATION.cff)):
+If you use hls4ml-trainable, please cite the paper (also in [CITATION.cff](CITATION.cff)); the software itself is archived on
+Zenodo, [doi:10.5281/zenodo.24985932](https://doi.org/10.5281/zenodo.24985932) (all versions):
 
 ```bibtex
 @misc{BlancoValentin:2026hls4mltrainable,
