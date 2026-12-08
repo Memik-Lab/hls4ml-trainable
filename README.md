@@ -2,7 +2,7 @@
    <img src="https://raw.githubusercontent.com/fastmachinelearning/hls4ml/refs/heads/main/docs/img/hls4ml_logo.svg" alt="hls4ml" width="400"/>
 </p>
 
-> **Trainable plugin:** on-device training firmware for hls4ml: [docs/trainable/README.md](docs/trainable/README.md).
+> **Trainable plugin:** on-device training firmware for hls4ml: [docs/trainable/README.md](docs/trainable/README.md). Paper: [arXiv:2612.08425](https://arxiv.org/abs/2612.08425); to cite it, see [CITATION.cff](CITATION.cff).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19134628.svg)](https://doi.org/10.5281/zenodo.19134628)
 [![License](https://img.shields.io/badge/License-Apache_2.0-red.svg)](https://opensource.org/licenses/Apache-2.0)

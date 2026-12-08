@@ -51,3 +51,20 @@ the same arithmetic and with Keras as the oracle where one exists; tests that bu
 without it. `test_trainable_additive.py` and `test_trainable_stock_equivalence.py` check that the plugin changes nothing for
 a model that is not trainable; both compare with a pinned upstream commit, which they read from the git tag named in the
 test (`git tag trainable-base-e665fdcb5 e665fdcb5`); they are skipped when the tag is missing.
+
+## Paper
+
+M. Blanco Valentin, R. Forelli, H. Guo, E. Gindlesperger and S. Ogrenci, "hls4ml-trainable: generating on-chip training
+hardware from Keras models with hls4ml", [arXiv:2612.08425](https://arxiv.org/abs/2612.08425) (2026). If you use the plugin,
+please cite it (also in [CITATION.cff](../../CITATION.cff)), together with hls4ml itself:
+
+```bibtex
+@misc{BlancoValentin:2026hls4mltrainable,
+    author        = "Blanco Valentin, Manuel and Forelli, Ryan and Guo, Houxuan and Gindlesperger, Ethan and Ogrenci, Seda",
+    title         = "{hls4ml-trainable: generating on-chip training hardware from Keras models with hls4ml}",
+    eprint        = "2612.08425",
+    archivePrefix = "arXiv",
+    primaryClass  = "cs.AR",
+    year          = "2026"
+}
+```

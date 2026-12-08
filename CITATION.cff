@@ -46,11 +46,11 @@ preferred-citation:
     - family-names: "Ogrenci"
       given-names: "Seda"
   year: 2026
-  # TODO: add the arXiv id when it is assigned, as
-  #   journal: "arXiv"
-  #   identifiers:
-  #     - type: other
-  #       value: "arXiv:XXXX.XXXXX"
+  journal: "arXiv"
+  url: "https://arxiv.org/abs/2612.08425"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.08425"
 references:
   - type: software
     title: "hls4ml"
